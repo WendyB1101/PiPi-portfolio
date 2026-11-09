@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Originals over GitHub's 100 MB limit (the site uses the web copy in work-project/public/media)
+public/videos/clip studio paint/1107(1).mp4

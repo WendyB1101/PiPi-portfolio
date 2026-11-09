@@ -54,7 +54,7 @@ ffmpeg -ss 0.5 -i input.mov -frames:v 1 -q:v 3 public/media/my-slug.jpg
 
 | # | Chapter | Source folder | Contents | Layout | Color |
 | --- | --- | --- | --- | --- | --- |
-| I | Clip Studio Paint | `clip studio paint` | 9 key / second-key clips | grid | lilac / sky |
+| I | Clip Studio Paint | `clip studio paint` | 9 key / second-key clips + a sketching time-lapse | grid | lilac / sky |
 | II | Character Design | `New folder`, `port` | 5 illustrations + a line-art slider | gallery | rose / peach |
 | III | Comic Book | `comic book` | 2 pages | book | gold / coral |
 | IV | OpenToonz | `opentoonz` | 3 full-colour scenes, 2 line-to-colour process videos, and an action cut with its 6 parts, all with sound | grid | cyan / violet |

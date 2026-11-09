@@ -117,6 +117,14 @@ export const works = [
     type: 'video',
     fps: 30, frames: 184, width: 1920, height: 1080, audio: false,
   },
+  {
+    // A drawing time-lapse, so its video frames aren't counted as animation frames.
+    slug: 'red-line-sketches',
+    chapter: 'clip-studio-paint',
+    type: 'video',
+    timelapse: true,
+    fps: 30, frames: 3990, width: 1440, height: 830, audio: true,
+  },
 
   /* ── II · Character Design ── */
   {
@@ -274,8 +282,9 @@ export const workBySlug = Object.fromEntries(works.map((w) => [w.slug, w]))
 export const chapterById = Object.fromEntries(chapters.map((c) => [c.id, c]))
 export const visibleWorks = works.filter((w) => !w.hidden)
 export const worksIn = (chapterId) => visibleWorks.filter((w) => w.chapter === chapterId)
-// Clips marked `part` are cut from a longer piece, so their frames are already counted.
-export const totalFrames = works.reduce((sum, w) => sum + (w.part ? 0 : w.frames || 0), 0)
+// Only drawn animation frames count: `part` clips are already counted in their full cut,
+// and `timelapse` videos are recordings of drawing, not animation.
+export const totalFrames = works.reduce((sum, w) => sum + (w.part || w.timelapse ? 0 : w.frames || 0), 0)
 export const imageCount = visibleWorks.filter((w) => w.type === 'image').length + works.filter((w) => w.compareWith).length
 export const videoCount = visibleWorks.filter((w) => w.type === 'video').length
 
